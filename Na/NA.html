@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Husband ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            text-align: center;
+            font-family: Arial;
+            color: white;
+
+            /* Background Image */
+            background-image: url("wedding.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .question {
+            display: none;
+            background-color: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 20px;
+            width: 60%;
+            margin: 100px auto;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>💖 My Husband Love Quiz 💖</h1>
+
+<!-- Question 1 -->
+<div id="q1" class="question" style="display:block;">
+    <h2>1. Do you love me? ❤️</h2>
+    <button onclick="correctAnswer('q1','q2')">Yes 💕</button>
+    <button onclick="wrongAnswer('q1','q2','Excuse me??? 😑')">No 😅</button>
+    <button onclick="wrongAnswer('q1','q2','Maybe?? Dangerous answer mister 😏')">Maybe 🤭</button>
+</div>
+
+<!-- Question 2 -->
+<div id="q2" class="question">
+    <h2>2. What will be your baby name? 👶</h2>
+    <button onclick="wrongAnswer('q2','q3','Already wrong?? Focus please 😂')">Samad</button>
+    <button onclick="correctAnswer('q2','q3')">Ahaan</button>
+    <button onclick="wrongAnswer('q2','q3','Hmm… Not impressed 😌')">Syed Imran</button>
+</div>
+
+<!-- Question 3 -->
+<div id="q3" class="question">
+    <h2>3. What food do I like? 🍽️</h2>
+    <button onclick="wrongAnswer('q3','q4','Food wrong?? I am disappointed 😏')">Biryani 🍛</button>
+    <button onclick="correctAnswer('q3','q4')">Vegetable Biryani 🥦🍛</button>
+    <button onclick="wrongAnswer('q3','q4','You need revision classes mister 📚')">Curd Rice 🥣</button>
+</div>
+
+<!-- Question 4 -->
+<div id="q4" class="question">
+    <h2>4. What is our marriage date? 💍</h2>
+    <button onclick="correctAnswer('q4','q5')">28.09.2025</button>
+    <button onclick="wrongAnswer('q4','q5','Anniversary forgotten?? Brave move 😈')">27.09.2025</button>
+    <button onclick="wrongAnswer('q4','q5','Danger zone entered 😑')">26.07.2025</button>
+</div>
+
+<!-- Question 5 -->
+<div id="q5" class="question">
+    <h2>5. When did you first meet me? 💕</h2>
+    <button onclick="wrongAnswer('q5','final','Memory loss already?? 😏')">April 21</button>
+    <button onclick="correctAnswer('q5','final')">April 20</button>
+    <button onclick="wrongAnswer('q5','final','I remember everything… do you?? 😌')">April 19</button>
+</div>
+
+<!-- Final Result -->
+<div id="final" class="question">
+    <h2 id="result"></h2>
+</div>
+
+<script>
+    let score = 0;
+
+    function correctAnswer(current, next) {
+        score++;
+        document.getElementById(current).style.display = "none";
+        document.getElementById(next).style.display = "block";
+
+        if(next === "final") {
+            showScore();
+        }
+    }
+
+    function wrongAnswer(current, next, message) {
+        alert(message);
+
+        document.getElementById(current).style.display = "none";
+        document.getElementById(next).style.display = "block";
+
+        if(next === "final") {
+            showScore();
+        }
+    }
+
+    function showScore() {
+        let resultText = "💖 You scored " + score + " / 5 💖<br><br>";
+
+        if(score == 5){
+            resultText += "🏆 Perfect Husband Award! I love you endlessly ❤️😘";
+        } 
+        else if(score >= 3){
+            resultText += "😌 Not bad… but wife training continues 💕";
+        }
+        else{
+            resultText += "😏 Extra husband coaching required immediately!";
+        }
+
+        document.getElementById("result").innerHTML = resultText;
+    }
+</script>
+
+</body>
+</html>
